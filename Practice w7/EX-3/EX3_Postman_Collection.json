@@ -1,0 +1,156 @@
+{
+  "info": {
+    "name": "EX-3 Attendance System API",
+    "description": "Postman collection for testing the Student, Class, and Attendance endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Students",
+      "item": [
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"dateOfBirth\": \"2002-05-15\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/students",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["students"]
+            }
+          }
+        },
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/students",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["students"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Classes",
+      "item": [
+        {
+          "name": "Create Class",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"className\": \"Advanced Web Development\",\n  \"roomNumber\": \"Lab 304\",\n  \"schedule\": \"Mon/Wed 9:00 AM\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/classes",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["classes"]
+            }
+          }
+        },
+        {
+          "name": "Get All Classes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/classes",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["classes"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Attendance",
+      "item": [
+        {
+          "name": "Mark Attendance",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"classId\": 1,\n  \"date\": \"2026-07-04\",\n  \"status\": \"Present\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/attendance",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["attendance"]
+            }
+          }
+        },
+        {
+          "name": "Get Student Attendance On Date",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/attendance/student/1/date/2026-07-04",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["attendance", "student", "1", "date", "2026-07-04"]
+            }
+          }
+        },
+        {
+          "name": "List Attendance for Class",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/attendance/class/1",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["attendance", "class", "1"]
+            }
+          }
+        },
+        {
+          "name": "List Attendance for Class (Filtered by Date)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/attendance/class/1?date=2026-07-04",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["attendance", "class", "1"],
+              "query": [
+                { "key": "date", "value": "2026-07-04" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Student Attendance Summary",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/attendance/student/1/summary",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["attendance", "student", "1", "summary"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
